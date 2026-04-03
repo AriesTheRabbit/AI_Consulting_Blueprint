@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Consulting Business Blueprint — Remote Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-2: #112236;
+    --navy-3: #1a3050;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-pale: #f5e6b8;
+    --cream: #fdf8ef;
+    --text: #e8e4dc;
+    --text-muted: #8a96a8;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --accent-blue: #4a9eff;
+    --border: rgba(201,168,76,0.2);
+    --card-bg: rgba(255,255,255,0.03);
+    --prompt-bg: rgba(201,168,76,0.06);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0a1520 0%, #0d1b2a 40%, #102040 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 32px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: clamp(13px, 2vw, 16px);
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .hero-stat {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 22px;
+    text-align: center;
+  }
+
+  .hero-stat .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .hero-stat .lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    padding: 36px 0 36px 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+  }
+
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 8px;
+    margin-bottom: 14px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    margin-bottom: 2px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    background: rgba(201,168,76,0.1);
+    color: var(--gold-light);
+  }
+
+  .nav-item .nav-num {
+    font-size: 10px;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-weight: 600;
+    min-width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 48px 48px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cream);
+    margin: 32px 0 14px;
+  }
+
+  h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+    margin: 20px 0 10px;
+  }
+
+  p {
+    color: var(--text);
+    margin-bottom: 14px;
+    font-size: 14.5px;
+  }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.07);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 18px 20px;
+    margin: 20px 0;
+  }
+
+  .callout.danger {
+    border-left-color: var(--red);
+    background: rgba(231,76,60,0.07);
+  }
+
+  .callout.success {
+    border-left-color: var(--green);
+    background: rgba(46,204,113,0.07);
+  }
+
+  .callout .callout-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .callout.danger .callout-title { color: var(--red); }
+  .callout.success .callout-title { color: var(--green); }
+
+  .callout p { margin: 0; font-size: 14px; }
+
+  /* ── PROMPT BOX ── */
+  .prompt-box {
+    background: var(--prompt-bg);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: var(--radius);
+    margin: 20px 0;
+    overflow: hidden;
+  }
+
+  .prompt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .prompt-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+
+  .prompt-label svg { width: 14px; height: 14px; }
+
+  .copy-btn {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .copy-btn:hover {
+    background: rgba(201,168,76,0.25);
+    border-color: var(--gold);
+  }
+
+  .copy-btn.copied {
+    color: var(--green);
+    border-color: var(--green);
+    background: rgba(46,204,113,0.1);
+  }
+
+  .prompt-body {
+    padding: 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #c8d8e8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .prompt-body .placeholder {
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin: 18px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  thead {
+    background: rgba(201,168,76,0.1);
+  }
+
+  th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px 16px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  td strong { color: var(--cream); }
+  td .highlight { color: var(--gold-light); font-weight: 600; }
+  td .green { color: var(--green); font-weight: 600; }
+  td .muted { color: var(--text-muted); font-size: 12px; }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: rgba(201,168,76,0.4); }
+
+  .card-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .card h4 { margin: 0 0 8px; font-size: 14px; color: var(--cream); }
+  .card p  { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+  /* ── FORMULA BOX ── */
+  .formula {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 20px 0;
+    text-align: center;
+  }
+
+  .formula .formula-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .formula .formula-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(15px, 2.5vw, 19px);
+    color: var(--cream);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .formula .formula-text em { color: var(--gold-light); font-style: normal; }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    list-style: none;
+    margin: 14px 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .checklist li::before {
+    content: '✅';
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── RULE BANNER ── */
+  .rule-banner {
+    background: linear-gradient(90deg, rgba(231,76,60,0.12), rgba(231,76,60,0.04));
+    border: 1px solid rgba(231,76,60,0.3);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .rule-banner .rule-icon { font-size: 20px; flex-shrink: 0; }
+
+  .rule-banner .rule-text { font-size: 14px; color: var(--text); }
+  .rule-banner .rule-text strong { color: #ff8080; display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── PHASE STEPS ── */
+  .phase-list {
+    position: relative;
+    padding-left: 24px;
+    margin: 18px 0;
+  }
+
+  .phase-list::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 20px; bottom: 20px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .phase-item {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .phase-item::before {
+    content: '';
+    position: absolute;
+    left: -20px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--navy);
+  }
+
+  .phase-item h4 { margin: 0 0 6px; color: var(--gold-light); font-size: 14px; }
+  .phase-item p  { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+
+  /* ── TIME TABLE ── */
+  .time-table {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+  }
+
+  .time-cell {
+    background: var(--navy-2);
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .time-cell.time {
+    background: rgba(201,168,76,0.07);
+    color: var(--gold-light);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap-month {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .roadmap-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: rgba(201,168,76,0.08);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .roadmap-header h3 { margin: 0; font-size: 16px; }
+
+  .roadmap-header .target {
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .roadmap-body {
+    padding: 4px 0;
+  }
+
+  .roadmap-week {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .roadmap-week:last-child { border-bottom: none; }
+
+  .roadmap-week-label {
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.01);
+  }
+
+  .roadmap-week-body {
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .roadmap-week-body strong { color: var(--cream); display: block; margin-bottom: 4px; }
+
+  /* ── SCRIPT BLOCK ── */
+  .script-box {
+    background: rgba(74,158,255,0.06);
+    border: 1px solid rgba(74,158,255,0.2);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 18px 0;
+    font-size: 14px;
+    color: #b8d4f0;
+    font-style: italic;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .script-box .script-label {
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  /* ── KPI ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .kpi-card .kpi-val { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold-light); font-weight: 700; }
+  .kpi-card .kpi-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.3px; }
+
+  /* ── COLLAPSE ── */
+  .collapse-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .collapse-toggle:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .collapse-content { overflow: hidden; transition: max-height 0.35s ease; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 28px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { padding: 28px 20px 60px; }
+    .hero { padding: 50px 20px 40px; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--navy-3); border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.3); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">AI Hustle Lab — Remote Edition</div>
+  <h1>The AI Consulting<br/><span>Business Blueprint</span></h1>
+  <p class="hero-sub">How South Africans Are Building $2,000–$7,500/Month AI Consulting Businesses Targeting US Clients — Entirely Remotely</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="val">$500</span><span class="lbl">Per Audit</span></div>
+    <div class="hero-stat"><span class="val">R0</span><span class="lbl">Startup Cost</span></div>
+    <div class="hero-stat"><span class="val">Month 3</span><span class="lbl">Profitable</span></div>
+    <div class="hero-stat"><span class="val">12</span><span class="lbl">Sections</span></div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR NAV -->
+  <nav class="sidebar">
+    <div class="sidebar-label">Contents</div>
+    <a class="nav-item" href="#s1"><span class="nav-num">01</span>Working Remotely</a>
+    <a class="nav-item" href="#s2"><span class="nav-num">02</span>Niche Selection</a>
+    <a class="nav-item" href="#s3"><span class="nav-num">03</span>Business Foundation</a>
+    <a class="nav-item" href="#s4"><span class="nav-num">04</span>Offer & Pricing</a>
+    <a class="nav-item" href="#s5"><span class="nav-num">05</span>Client Acquisition</a>
+    <a class="nav-item" href="#s6"><span class="nav-num">06</span>Discovery Phase</a>
+    <a class="nav-item" href="#s7"><span class="nav-num">07</span>Intake Form</a>
+    <a class="nav-item" href="#s8"><span class="nav-num">08</span>Audit Phase</a>
+    <a class="nav-item" href="#s9"><span class="nav-num">09</span>Report Building</a>
+    <a class="nav-item" href="#s10"><span class="nav-num">10</span>Presentation & Close</a>
+    <a class="nav-item" href="#s11"><span class="nav-num">11</span>90-Day Roadmap</a>
+    <a class="nav-item" href="#s12"><span class="nav-num">12</span>Mistakes to Avoid</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ─── SECTION 1 ─── -->
+    <section class="section" id="s1">
+      <div class="section-header">
+        <span class="section-num">Section 01</span>
+        <h2>Working Remotely from South Africa</h2>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Bottom Line Up Front</div>
+        <p>Selling AI consulting services to US clients from Cape Town or any South African city is completely viable. Your three real advantages are: evening time-zone alignment with the US East Coast, a cost-of-living edge that makes every dollar powerful, and the fact that a professional Zoom presence makes your geography invisible until you choose to reveal it.</p>
+      </div>
+
+      <h3>1.1 — Time Zone Reality</h3>
+      <p>South Africa (SAST) is UTC+2. Your optimal call window is <strong>5:00 PM – 10:00 PM SAST</strong>, which covers US East Coast and Central business hours perfectly.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Your Time (SAST)</th><th>US East Coast (EST)</th><th>US Central (CST)</th><th>US West Coast (PST)</th></tr></thead>
+          <tbody>
+            <tr><td>4:00 PM – 5:00 PM</td><td>9 AM – 10 AM</td><td>8 AM – 9 AM</td><td>6 AM – 7 AM</td></tr>
+            <tr><td><strong>5:00 PM – 8:00 PM ⭐</strong></td><td><span class="highlight">10 AM – 1 PM ★ PRIME</span></td><td><span class="highlight">9 AM – 12 PM ★</span></td><td>7 AM – 10 AM</td></tr>
+            <tr><td><strong>8:00 PM – 10:00 PM ⭐</strong></td><td><span class="highlight">1 PM – 3 PM ★ PRIME</span></td><td><span class="highlight">12 PM – 2 PM ★</span></td><td>10 AM – 12 PM</td></tr>
+            <tr><td>10:00 PM – 12:00 AM</td><td>3 PM – 5 PM</td><td>2 PM – 4 PM</td><td>12 PM – 2 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1.2 — Essential Setup (Zero Cost)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tool</th><th>Cost</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Payoneer or Wise</strong></td><td><span class="green">Free</span></td><td>Receive USD from US clients. Hold in USD wallet, convert to ZAR.</td></tr>
+            <tr><td><strong>Zoom</strong></td><td><span class="green">Free tier</span></td><td>All discovery, audit, and presentation calls.</td></tr>
+            <tr><td><strong>Fireflies.ai</strong></td><td><span class="green">Free (800 mins/mo)</span></td><td>Automatic call transcription — essential for AI-powered report building.</td></tr>
+            <tr><td><strong>LinkedIn</strong></td><td><span class="green">Free</span></td><td>Primary outreach and credibility platform.</td></tr>
+            <tr><td><strong>Google Forms</strong></td><td><span class="green">Free</span></td><td>Client intake form delivery.</td></tr>
+            <tr><td><strong>Canva</strong></td><td><span class="green">Free tier</span></td><td>Build professional audit report slides.</td></tr>
+            <tr><td><strong>Claude.ai / ChatGPT</strong></td><td><span class="green">Free tier</span></td><td>AI engine for prompts, report generation, and outreach copy.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1.3 — The Geography Question</h3>
+      <div class="script-box">
+        <span class="script-label">📣 Say This When Asked "Where Are You Located?"</span>
+        "I'm based in South Africa. I work exclusively with US clients remotely — all calls via Zoom, all deliverables digital. Time zones aren't an issue because I schedule all client calls between 10am and 5pm Eastern time. Most of my clients find it makes no practical difference at all."
+      </div>
+      <div class="callout">
+        <div class="callout-title">Key Rule</div>
+        <p>Do NOT proactively mention your location in cold outreach. Let your professionalism establish trust first. If asked, answer directly and confidently — never defensively.</p>
+      </div>
+
+      <h3>1.4 — The Financial Advantage</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scenario</th><th>USD/Month</th><th>ZAR Approx.</th></tr></thead>
+          <tbody>
+            <tr><td>2 audits/month</td><td class="highlight">$1,000</td><td>~R18,500</td></tr>
+            <tr><td>4 audits/month</td><td class="highlight">$2,000</td><td>~R37,000</td></tr>
+            <tr><td>8 audits/month</td><td class="highlight">$4,000</td><td>~R74,000</td></tr>
+            <tr><td>8 audits + 1 retainer</td><td class="highlight">$6,500</td><td>~R120,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 2 ─── -->
+    <section class="section" id="s2">
+      <div class="section-header">
+        <span class="section-num">Section 02</span>
+        <h2>Niche Selection — The Most Important Decision</h2>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Why Niche Matters</div>
+        <p>Generalist AI consultants compete on price. Niche specialists command premium fees. A business owner receiving an outreach message that says "I help dental practices recover 10 hours of admin per week using AI" will respond far more often than one receiving "I help businesses with AI automation."</p>
+      </div>
+
+      <h3>2.1 — What Makes a Niche Viable</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterion</th><th>What to Look For</th><th>Green Flag</th></tr></thead>
+          <tbody>
+            <tr><td><strong>High admin volume</strong></td><td>Staff spend significant time on paperwork, emails, or manual data entry</td><td class="green">6+ hrs/week wasted</td></tr>
+            <tr><td><strong>Clear dollar cost</strong></td><td>You can calculate exactly what wasted time costs in revenue or wages</td><td class="green">You can name a dollar figure</td></tr>
+            <tr><td><strong>Reachable decision-maker</strong></td><td>The person who can approve a $500 spend is findable on LinkedIn or directories</td><td class="green">Owner/manager findable</td></tr>
+            <tr><td><strong>Underserved by tech</strong></td><td>The niche has heard about AI but hasn't had a consultant help apply it</td><td class="green">No dominant AI consultant</td></tr>
+            <tr><td><strong>Recurring pain</strong></td><td>The inefficiency happens every single week — not seasonal</td><td class="green">Weekly recurring cost</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.2 — Proven High-Value Niches</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Niche</th><th>Core Pain Point</th><th>Top AI Opportunity</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Small Law Firms (2–30 attorneys)</strong></td><td>Non-billable admin eating 6–10 hrs/week at $250–$500/hr</td><td>Client intake automation, document drafting, status update emails</td></tr>
+            <tr><td><strong>Dental &amp; Medical Practices</strong></td><td>Front desk overwhelmed with scheduling, forms, follow-ups</td><td>Appointment reminders, patient intake forms, recall campaigns</td></tr>
+            <tr><td><strong>Real Estate Agents</strong></td><td>Lead follow-up, listing descriptions done manually</td><td>AI lead nurturing, automated listing copy, CRM integration</td></tr>
+            <tr><td><strong>Accountants &amp; Bookkeepers</strong></td><td>Repetitive onboarding, document chasing, report prep</td><td>Client onboarding automation, document extraction, report templates</td></tr>
+            <tr><td><strong>Insurance Agents</strong></td><td>Quote follow-ups, renewal reminders done manually</td><td>Automated follow-up sequences, renewal workflows</td></tr>
+            <tr><td><strong>Recruitment Agencies</strong></td><td>CV screening, outreach, JD writing all done manually</td><td>AI CV scoring, outreach personalisation, JD generation</td></tr>
+            <tr><td><strong>Financial Advisors (RIAs)</strong></td><td>Meeting prep, portfolio commentary, compliance docs manual</td><td>Meeting brief generation, email follow-up automation</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.3 — Validate Your Niche (AI Prompt)</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Niche Validation</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are a business consultant specialising in AI workflow automation.
+I am considering targeting [NICHE NAME] as my AI consulting niche.
+These are small-to-mid-size US businesses with 2–30 employees.
+
+Please evaluate this niche against the following criteria and score each from 1–10:
+1. Volume of repetitive administrative tasks per week
+2. Dollar cost of those inefficiencies (quantifiable ROI)
+3. Decision-maker accessibility (LinkedIn, directories, cold outreach)
+4. AI tool maturity in this space
+5. Resistance to change / tech adoption willingness
+
+Then:
+- List the top 3 workflow bottlenecks in this niche
+- Estimate hours lost per week per employee on each bottleneck
+- Name 3 specific AI tools that could address each bottleneck
+- Give an overall Niche Viability Score out of 10 with a one-paragraph
+  recommendation on whether to proceed.
+
+Be direct. If this is a weak niche, say so and suggest a better alternative.</div>
+      </div>
+
+      <h3>2.5 — Your One-Sentence Positioning Formula</h3>
+      <div class="formula">
+        <div class="formula-label">Your Positioning Formula</div>
+        <div class="formula-text">"I help <em>[NICHE]</em> find and eliminate the <em>[SPECIFIC INEFFICIENCY]</em> costing their <em>[ROLE]</em> <em>[X]</em> hours a week — and build a clear AI roadmap to recover those hours within <em>90 days</em>."</div>
+      </div>
+
+      <div class="callout danger">
+        <div class="callout-title">⚠️ Niche Commitment Rule</div>
+        <p>Stay in your chosen niche for a minimum of <strong>60 days</strong> before pivoting. Most people abandon a niche just before it starts converting. You are not "an AI consultant" — you are "THE AI consultant for [NICHE]."</p>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 3 ─── -->
+    <section class="section" id="s3">
+      <div class="section-header">
+        <span class="section-num">Section 03</span>
+        <h2>Business Foundation — Positioning &amp; Authority</h2>
+      </div>
+
+      <h3>3.1 — Ideal Client Profile Prompt</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Ideal Client Profile</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are a B2B marketing strategist.
+I am an AI workflow consultant targeting [NICHE] businesses in the US.
+My offer is a structured $500 AI Workflow Audit delivered remotely via Zoom.
+
+Please build a detailed Ideal Client Profile that includes:
+1. Business profile: size, location, growth stage
+2. Decision-maker profile: job title, age range, typical background
+3. Their primary operational frustrations (be specific to this niche)
+4. Their relationship with technology: early adopter vs. cautious vs. resistant
+5. The language they use to describe their problems (not tech jargon)
+6. What they have tried before that hasn't worked
+7. Their biggest objection to hiring an outside consultant
+8. What makes them say YES quickly (urgency triggers)
+
+Format as a one-page client profile I can reference before every sales call.</div>
+      </div>
+
+      <h3>3.2 — Handling the Confidentiality Objection</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Confidentiality Reframe</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">I am an AI workflow consultant preparing to pitch [NICHE] clients.
+The most common objection I face is concern about data security,
+confidentiality, or regulatory compliance when using AI tools.
+
+Please write me:
+1. A 3-sentence proactive reframe I can use on every discovery call
+   to address this concern before it's raised
+2. A specific response to: "We can't use AI because of [REGULATION]"
+3. A list of 5 AI tools commonly used in [NICHE] that are known for
+   strong data security / compliance features
+
+Tone: confident, knowledgeable, reassuring — not defensive.</div>
+      </div>
+
+      <h3>3.3 — LinkedIn Profile Builder</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — LinkedIn Profile</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are a LinkedIn profile strategist for B2B service providers.
+I am an AI workflow consultant based in South Africa, targeting [NICHE]
+businesses in the US. My core offer is a $500 AI Workflow Audit delivered
+remotely. My background is [YOUR BACKGROUND].
+
+Please write the following LinkedIn profile sections:
+1. Headline (under 120 characters — no location mentioned)
+2. About section — first 2 lines that hook the ideal client immediately
+3. Full About section (300–400 words)
+4. Featured section description for a lead magnet PDF titled
+   "5 AI Opportunities Every [NICHE] Is Missing"
+5. Services section: 3 service descriptions under 100 words each
+
+Do NOT mention South Africa in any section.
+Focus on outcomes and niche-specific language, not technical jargon.</div>
+      </div>
+
+      <h3>3.4 — Lead Magnet Content</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Lead Magnet PDF</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are an expert in AI automation for [NICHE] businesses.
+Write the full content for a one-page PDF lead magnet titled:
+"5 AI Opportunities Every [NICHE] Is Missing"
+
+For each of the 5 opportunities, include:
+- A compelling headline for the opportunity (under 10 words)
+- A 2-sentence description of the current manual process and its cost
+- The specific AI solution (name real tools)
+- A one-line ROI estimate (e.g., "Saves 4 hours per week per employee")
+
+Tone: practical, credible, non-technical. Written for a business owner,
+not a developer. Each opportunity should feel like something they can
+picture happening in their business tomorrow.
+
+End with a short call-to-action inviting them to book a free
+15-minute discovery call.</div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 4 ─── -->
+    <section class="section" id="s4">
+      <div class="section-header">
+        <span class="section-num">Section 04</span>
+        <h2>Offer &amp; Pricing Structure</h2>
+      </div>
+
+      <h3>4.1 — Why $500 Works</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>From Their Perspective</th><th>The Math</th></tr></thead>
+          <tbody>
+            <tr><td>Audit fee vs. their time</td><td>$500 = 2–5 hours of their own time. They spend more on catering.</td></tr>
+            <tr><td>What they're buying</td><td>A professional diagnosis they could never produce themselves in less than a week.</td></tr>
+            <tr><td>What the report prevents</td><td>Buying the wrong $5K–$30K software platform that doesn't fit their workflows.</td></tr>
+            <tr><td>What one recovered hour is worth</td><td>Even at $75/hr staff cost, recovering 2 hrs/week per person = <strong>$7,800/year per person.</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4.2 — Price Justification Script</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Price Justification</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are a sales consultant helping me position a $500 AI Workflow Audit
+for [NICHE] clients.
+
+The typical client profile:
+- Business size: [SIZE]
+- Decision-maker: [ROLE]
+- Approximate hourly cost of their staff time: $[X]/hour
+- Estimated hours lost per week to manual/admin tasks: [Y] hours
+- Number of employees affected: [Z]
+
+Please write:
+1. A 4-sentence price explanation script for when a prospect asks
+   "What does it cost?" — framed purely as ROI, not features
+2. A one-sentence "parking lot" response for "That seems expensive"
+3. A version of the ROI calculation showing Year 1 return at
+   70% efficiency improvement
+
+Tone: confident, matter-of-fact. Not pushy. Let the numbers do the work.</div>
+      </div>
+
+      <h3>4.3 — Upgrade Paths (Build Recurring Revenue)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Price</th><th>When to Offer</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Follow-Up Progress Audit</strong></td><td class="highlight">$300–$500</td><td>90 days after initial audit — "Did the implementations happen? What changed?"</td></tr>
+            <tr><td><strong>Fractional AI Advisor Retainer</strong></td><td class="highlight">$1,500–$2,500/mo</td><td>After successful audit — monthly advisory call + roadmap updates</td></tr>
+            <tr><td><strong>Staff AI Training Workshop</strong></td><td class="highlight">$1,500–$2,500 flat</td><td>When a team needs hands-on training on tools identified in the audit</td></tr>
+            <tr><td><strong>Implementation Referral</strong></td><td class="highlight">15–20% referral fee</td><td>When clients need hands-on setup — refer to a vetted implementation partner</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 5 ─── -->
+    <section class="section" id="s5">
+      <div class="section-header">
+        <span class="section-num">Section 05</span>
+        <h2>Client Acquisition — Zero Capital</h2>
+      </div>
+
+      <h3>5.1 — Outreach Strategy (Time Zone Adapted)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>SAST Time</th><th>US EST</th><th>Your Activity</th></tr></thead>
+          <tbody>
+            <tr><td>9 AM – 12 PM</td><td class="muted">2–5 AM (overnight)</td><td>Research prospects in directories. Build your list. Write personalised first lines.</td></tr>
+            <tr><td>3 PM – 5 PM</td><td>8 AM – 10 AM EST</td><td>Send LinkedIn DMs and emails — they land as prospects start their morning.</td></tr>
+            <tr><td><strong>5 PM – 10 PM ⭐</strong></td><td class="highlight">10 AM – 3 PM EST</td><td>Run discovery calls, audit calls, and report presentations.</td></tr>
+            <tr><td>10 PM – 12 AM</td><td>3 PM – 5 PM EST</td><td>Late calls — reserve for West Coast or urgent bookings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.2 — LinkedIn First-Touch Message</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — LinkedIn First-Touch DM</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are an expert B2B copywriter specialising in cold outreach for AI consultants.
+I am an AI workflow consultant targeting [NICHE] business owners in the US.
+My core offer is a $500 AI Workflow Audit.
+
+Write 5 LinkedIn first-touch DM variations. Each must:
+- Be under 300 characters (strict limit)
+- Open with a niche-specific observation, NOT a compliment
+- Ask exactly ONE question about their operational pain
+- Sound like a human, not a marketing template
+- Contain zero buzzwords (no "synergy", "leverage", "streamline")
+- NOT include a pitch or mention price
+
+Target: [DECISION-MAKER TITLE] at a [SIZE] [NICHE] business.
+Their biggest pain point is: [PAIN POINT FROM YOUR RESEARCH].
+
+Number each message 1–5.</div>
+      </div>
+
+      <h3>5.3 — LinkedIn Follow-Up (Day 5, No Reply)</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Follow-Up Message</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">Write a LinkedIn follow-up message I can send 5 days after my first
+message with no reply.
+
+Context:
+- I am an AI workflow consultant targeting [NICHE]
+- My first message asked about [SPECIFIC PAIN POINT]
+- The prospect has not responded
+
+The follow-up must:
+- Be under 250 characters
+- Acknowledge the lack of response without being apologetic
+- State the specific outcome I help [NICHE] achieve in one sentence
+- End with a low-commitment call to action
+- Sound natural and direct — not desperate
+
+Write 3 variations.</div>
+      </div>
+
+      <h3>5.4 — Cold Email to Decision-Maker</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Cold Email Generator</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">Write a cold email for me to send to a [DECISION-MAKER TITLE] at a
+[SIZE] [NICHE] business in [US CITY/STATE].
+
+My offer: A $500 AI Workflow Audit. Two Zoom calls. One professional report
+showing exactly where they're losing time + money, 3 AI solutions per
+problem, and a 90-day ROI projection.
+
+Email requirements:
+- Subject line: curiosity-driven, under 8 words, no clickbait
+- Opening: a specific, calculated dollar cost for their #1 inefficiency
+  (use: [HOURS LOST/WEEK] x [STAFF HOURLY COST] x 52)
+- Body: 3 short paragraphs, under 150 words total
+- CTA: ask for 15 minutes, not a "demo" or "pitch"
+- Sign-off: name, title, LinkedIn URL
+
+Do NOT use: "streamline", "leverage", "innovative", "cutting-edge",
+"unlock potential", or "game-changing".
+
+Write 2 subject line variants and 1 email body.</div>
+      </div>
+
+      <h3>5.5 — First-Client Fast-Track Strategy</h3>
+      <div class="callout success">
+        <div class="callout-title">💡 Testimonial Pricing</div>
+        <p>For your first 2 clients only: offer the audit at <strong>$250</strong> in exchange for a video testimonial recorded on the call. Say: <em>"I'm actively building my [NICHE] client base and I want to offer the first two audits at half price — in exchange for honest feedback and a short video testimonial."</em><br/><br/>After 2 testimonials: return to $500 immediately. Do not extend the discount.</p>
+      </div>
+
+      <h3>5.7 — Daily Activity Targets</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Phase</th><th>Daily Minimum</th><th>Weekly Target</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Week 1</strong></td><td>Research 10 prospects, send 5 DMs</td><td>35 DMs sent, 1–2 discovery calls booked</td></tr>
+            <tr><td><strong>Week 2</strong></td><td>Send 10 DMs, 5 cold emails</td><td>70 touches, 2–4 discovery calls booked</td></tr>
+            <tr><td><strong>Week 3+</strong></td><td>15 DMs + 10 emails + day-5 follow-ups</td><td>100+ touches, 4–6 discovery calls booked</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 6 ─── -->
+    <section class="section" id="s6">
+      <div class="section-header">
+        <span class="section-num">Section 06</span>
+        <h2>Discovery Phase System</h2>
+      </div>
+      <p>The discovery call is <strong>15 minutes only</strong>. Your goal is to qualify the prospect, explain the audit, and book the paid call on the spot.</p>
+
+      <h3>6.1 — Pre-Call Research Prompt</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Pre-Call Research</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are an expert AI workflow consultant preparing for a discovery call.
+
+I have a 15-minute discovery call today with:
+Business: [BUSINESS NAME]
+Type: [NICHE/INDUSTRY]
+Size: [APPROX EMPLOYEES]
+Decision-maker: [NAME AND ROLE]
+Website notes: [PASTE KEY POINTS FROM THEIR WEBSITE]
+LinkedIn notes: [PASTE KEY POINTS FROM THEIR PROFILE]
+
+Please prepare:
+1. A 100-word Business Snapshot covering their likely operations
+2. My top hypothesis: "Based on their profile, I expect their biggest
+   bottleneck is ____"
+3. One specific observation from their website I can open with
+4. 3 tailored questions to ask about their operational pain
+5. One likely objection they will raise and how to handle it</div>
+      </div>
+
+      <h3>6.2 — Discovery Call Structure</h3>
+      <div class="time-table">
+        <div class="time-cell time">0:00–2:00</div>
+        <div class="time-cell"><strong>Open &amp; Rapport</strong> — One genuine observation from their website or LinkedIn. Let them talk.</div>
+        <div class="time-cell time">2:00–5:00</div>
+        <div class="time-cell"><strong>Business Snapshot</strong> — 2–3 questions on size, operations, and current processes.</div>
+        <div class="time-cell time">5:00–9:00</div>
+        <div class="time-cell"><strong>Explain the Audit</strong> — Walk through the 3-phase process. Emphasise: NO solutions on the audit call.</div>
+        <div class="time-cell time">9:00–12:00</div>
+        <div class="time-cell"><strong>Handle Questions</strong> — Answer questions. Address data/security concerns proactively.</div>
+        <div class="time-cell time">12:00–14:00</div>
+        <div class="time-cell"><strong>Book the Audit</strong> — Confirm interest. Collect payment. Book audit call. Send intake form.</div>
+        <div class="time-cell time">14:00–15:00</div>
+        <div class="time-cell"><strong>Wrap Up</strong> — Confirm next steps. Send intake form link within 5 minutes of call end.</div>
+      </div>
+
+      <h3>6.3 — Discovery Call Script Generator</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Discovery Call Script</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are a B2B sales consultant specialising in AI services.
+Write me a complete 15-minute discovery call script for an AI workflow
+consultant targeting [NICHE] decision-makers.
+
+The script should include:
+1. Opening (0–2 min): A warm, non-generic opener using a specific
+   observation about their business. Include 2 example openers.
+2. Business snapshot questions (2–5 min): 4 questions to understand
+   their size, operations, and current tools.
+3. Audit explanation (5–9 min): A clear 60-second explanation of the
+   3-phase process. Emphasise: consultant does NOT give solutions on
+   the audit call.
+4. Handling the data/security objection: A confident 2-3 sentence
+   response specific to [NICHE] compliance concerns.
+5. Booking close (9–14 min): Natural transition from interest to
+   booking the audit call on the spot. Include exact words to use
+   when asking for payment.
+
+Format: [YOU]: / [PROSPECT]: alternating.
+Tone: consultative, confident, curious — not salesy.</div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 7 ─── -->
+    <section class="section" id="s7">
+      <div class="section-header">
+        <span class="section-num">Section 07</span>
+        <h2>Intake Form Design</h2>
+      </div>
+      <p>The intake form is sent immediately after the discovery call. It takes the client 10 minutes and saves you 30 minutes of generic questioning on the audit call. It also primes the client to think deeply about their problems before you speak.</p>
+
+      <h3>7.1 — Intake Form Generator</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Intake Form Generator</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are an AI workflow consultant. I need a complete intake form for
+my AI Workflow Audit service targeting [NICHE] businesses.
+
+Create a structured pre-audit questionnaire with 4 sections.
+For each question, also write a brief internal note explaining
+why the question matters.
+
+SECTION A: Business Overview
+- 5–6 questions covering size, structure, revenue range, how long in
+  operation, who will be on the audit call
+
+SECTION B: Current Operations &amp; Technology
+- 6–8 questions specific to [NICHE] workflows. Ask about:
+  tools used, highest-volume repetitive processes, client onboarding,
+  key document production, client communication
+
+SECTION C: Bottlenecks &amp; Frustrations
+- 5 questions: biggest weekly frustration, tasks below their pay grade,
+  worst recent process failure, % of time on non-core work,
+  and a "magic wand" question
+
+SECTION D: AI Awareness &amp; Readiness
+- 5 questions: AI familiarity, tools already tried, areas where AI
+  feels inappropriate, team openness to change, primary goal for AI
+
+End each section with a "why this section matters" summary for me
+as the consultant.</div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 8 ─── -->
+    <section class="section" id="s8">
+      <div class="section-header">
+        <span class="section-num">Section 08</span>
+        <h2>Audit Phase System — The 60-Minute Deep Dive</h2>
+      </div>
+
+      <div class="rule-banner">
+        <div class="rule-icon">🚫</div>
+        <div class="rule-text">
+          <strong>Critical Rule</strong>
+          Never give solutions during the audit call. When you identify an AI opportunity, make a note and say: "That's something I want to look into more carefully for the report." This signals professionalism and builds anticipation for the presentation.
+        </div>
+      </div>
+
+      <h3>8.2 — Audit Call Structure</h3>
+      <div class="time-table">
+        <div class="time-cell time">0:00–5:00</div>
+        <div class="time-cell"><strong>Open + Record</strong> — Confirm recording consent. Set tone. Brief recap of what the call covers.</div>
+        <div class="time-cell time">5:00–15:00</div>
+        <div class="time-cell"><strong>Business Confirm</strong> — Validate intake data. Confirm current processes, team structure, tools.</div>
+        <div class="time-cell time">15:00–45:00</div>
+        <div class="time-cell"><strong>Workflow Deep Dive</strong> — Go through 3–4 core workflows. Quantify every step. Extract dollar costs.</div>
+        <div class="time-cell time">45:00–55:00</div>
+        <div class="time-cell"><strong>Priority Ranking</strong> — Help client rank which problems feel most urgent and valuable to solve.</div>
+        <div class="time-cell time">55:00–60:00</div>
+        <div class="time-cell"><strong>Wrap + Book</strong> — Set report expectations. Book presentation call on the spot before hanging up.</div>
+      </div>
+
+      <h3>8.4 — The Cost Calculation Move</h3>
+      <div class="script-box">
+        <span class="script-label">📊 The Dollar Calculation Close</span>
+        "So let me just run the numbers on that quickly.
+That's [X hours] per week, across [Y people], at roughly $[Z]/hour.
+That's [X × Y × Z × 52] dollars per year in staff time on that one process alone.
+Does that feel right to you?"
+      </div>
+      <p style="font-size:13px; color: var(--text-muted);">Always confirm the number with them. Their confirmation becomes your proof quote in the report. A prospect who says "yes, that's about right" has just sold themselves on the value of fixing it.</p>
+
+      <h3>8.1 — Pre-Audit Preparation Prompt</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Pre-Audit Preparation</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are a Senior AI Implementation Consultant with expertise in [NICHE]
+operations. I am about to conduct a 60-minute AI audit with the following
+client. Help me prepare.
+
+Based on their intake form, please:
+1. Write a 150-word Business Snapshot
+2. Identify 5 likely operational bottlenecks ranked by probable annual
+   dollar cost. For each, estimate:
+   - Hours lost per week
+   - Number of staff affected
+   - Estimated annual cost (hours x people x their hourly cost)
+3. Generate 4 question clusters (4 questions each) to probe those bottlenecks
+4. Flag any compliance, data security, or change-management concerns
+5. Predict the top 2 AI opportunities most likely to be quick wins
+
+INTAKE FORM DATA: [PASTE COMPLETED INTAKE FORM ANSWERS]</div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 9 ─── -->
+    <section class="section" id="s9">
+      <div class="section-header">
+        <span class="section-num">Section 09</span>
+        <h2>Report Building System</h2>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">⏱ Time Target</div>
+        <p>90 minutes total from call transcript to finished Canva report. Use AI for every analysis step. Your job is to guide the AI, interpret the output, and make it client-ready. You are not writing — you are curating.</p>
+      </div>
+
+      <h3>9.1 — Step-by-Step Report Workflow</h3>
+      <div class="phase-list">
+        <div class="phase-item"><h4>Step 1</h4><p>Download transcript from Fireflies.ai (available 10–15 min after call ends)</p></div>
+        <div class="phase-item"><h4>Step 2</h4><p>Run Prompt 1: Business Truth Summary</p></div>
+        <div class="phase-item"><h4>Step 3</h4><p>Run Prompt 2: Bottleneck Identification with cost quantification</p></div>
+        <div class="phase-item"><h4>Step 4</h4><p>Run Prompt 3: AI Workflow Opportunities</p></div>
+        <div class="phase-item"><h4>Step 5</h4><p>Run Prompt 4: ROI Business Case</p></div>
+        <div class="phase-item"><h4>Step 6</h4><p>Assemble in Canva (12-slide template)</p></div>
+        <div class="phase-item"><h4>Step 7</h4><p>Quality check (10 minutes)</p></div>
+        <div class="phase-item"><h4>Step 8</h4><p>Rehearse delivery once before presentation call</p></div>
+      </div>
+
+      <h3>9.2 — Prompt 1: Business Truth Summary</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Report Prompt 1 — Business Truth Summary</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are a Senior AI Consultant writing a client-facing audit report.
+Based on the following audit transcript, write a 200-word Business
+Truth Summary. This section should:
+- Describe the business's model, how they deliver their service,
+  and their operational structure
+- Summarise the 3 most significant operational realities uncovered
+  in the audit (be specific — not generic)
+- Use the owner's own language and phrases where possible
+- Be diagnostic and objective — no flattery, no filler
+- Read like an outside expert's honest assessment
+
+TRANSCRIPT: [PASTE FULL TRANSCRIPT]</div>
+      </div>
+
+      <h3>9.3 — Prompt 2: Bottleneck Identification</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Report Prompt 2 — Bottleneck Identification</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">Based on the following [NICHE] audit transcript, identify the top 3
+operational bottlenecks costing this business the most time and money.
+
+For each bottleneck provide:
+1. Bottleneck Name: short, precise label
+2. Description: what is happening in plain language — no jargon
+3. Root Cause: process gap, tool limitation, or behaviour pattern
+4. Dollar Cost: calculate hours/week × people × hourly cost × 52
+   (use numbers from the transcript)
+5. Pain Evidence: exact quote or close paraphrase from the owner
+
+Rank by dollar cost, highest first.
+
+TRANSCRIPT: [PASTE FULL TRANSCRIPT]</div>
+      </div>
+
+      <h3>9.4 — Prompt 3: AI Workflow Opportunities</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Report Prompt 3 — AI Workflow Opportunities</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">For each of the 3 bottlenecks below, identify 3 specific AI workflow
+solutions appropriate for a small [NICHE] business with limited
+technical resources.
+
+For each solution provide:
+1. Workflow Name
+2. What AI Does: specific and practical — name exactly what the AI tool does
+3. Tools Required: name actual, real tools (e.g., Zapier, Make, Claude API)
+4. Data/Security Risk: None / Low / Medium / High
+5. Implementation Difficulty: Low / Medium / High
+6. Estimated Time Saved Per Week (hours)
+7. Estimated Setup Cost (one-time, rough range in USD)
+
+Only recommend tools the client can realistically implement without
+a developer, unless you flag "requires technical support".
+
+BOTTLENECKS: [PASTE OUTPUT FROM PROMPT 2]</div>
+      </div>
+
+      <h3>9.5 — Prompt 4: ROI Business Case</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Report Prompt 4 — ROI Business Case</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">Calculate a 90-day ROI business case for implementing the top 2 AI
+workflows identified in the previous analysis.
+
+Use the following data from the audit:
+- Number of staff affected: [X]
+- Average hourly cost of those staff: $[Y]/hour
+- Hours lost per person per week on this bottleneck: [Z]
+
+For each workflow, calculate in a table:
+- Current annual cost of the bottleneck
+- Estimated post-AI annual cost (assume 70% reduction)
+- Annual savings
+- Estimated setup/tool cost (Year 1)
+- Net Year 1 ROI
+- Break-even in months
+
+Then write:
+1. A 2-sentence executive summary of the total ROI opportunity
+2. A 90-day implementation roadmap in 3 phases:
+   Phase 1 (Weeks 1–4): Quick wins only
+   Phase 2 (Weeks 5–8): Core automation
+   Phase 3 (Weeks 9–12): Scale and optimise
+
+WORKFLOWS: [PASTE TOP 2 FROM PROMPT 3]</div>
+      </div>
+
+      <h3>9.6 — Report Slide Structure (12 Slides)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Slide</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td class="highlight">1</td><td><strong>Cover</strong></td><td>[Business Name] AI Opportunities Report — branding, date, confidential label</td></tr>
+            <tr><td class="highlight">2</td><td><strong>Executive Summary</strong></td><td>3 bullets: Primary finding, top opportunity, total 12-month ROI estimate</td></tr>
+            <tr><td class="highlight">3</td><td><strong>Business Truth</strong></td><td>200-word diagnostic from Prompt 1 — specific, using their language</td></tr>
+            <tr><td class="highlight">4–6</td><td><strong>Bottlenecks #1–3</strong></td><td>Name, description, root cause, annual cost in dollars, pain evidence quote</td></tr>
+            <tr><td class="highlight">7–9</td><td><strong>AI Opportunities</strong></td><td>3 workflows per bottleneck with tool names, risk rating, difficulty, time saved</td></tr>
+            <tr><td class="highlight">10</td><td><strong>ROI Business Case</strong></td><td>Table: current cost → post-AI cost → savings → setup cost → net ROI → break-even</td></tr>
+            <tr><td class="highlight">11</td><td><strong>90-Day Roadmap</strong></td><td>Phase 1 (Quick wins), Phase 2 (Core automation), Phase 3 (Scale)</td></tr>
+            <tr><td class="highlight">12</td><td><strong>Next Steps</strong></td><td>3 prioritised action items + your contact info</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 10 ─── -->
+    <section class="section" id="s10">
+      <div class="section-header">
+        <span class="section-num">Section 10</span>
+        <h2>Presentation &amp; Closing System</h2>
+      </div>
+
+      <div class="rule-banner">
+        <div class="rule-icon">🚫</div>
+        <div class="rule-text">
+          <strong>Non-Negotiable Rule</strong>
+          Never email the report before the presentation. Clients will read it out of context, miss the ROI story, and not be in the right emotional state for a testimonial or upgrade conversation. Always present live first.
+        </div>
+      </div>
+
+      <h3>10.1 — Presentation Agenda (30 Minutes)</h3>
+      <div class="time-table">
+        <div class="time-cell time">0:00–3:00</div>
+        <div class="time-cell"><strong>Open</strong> — "Today I'm walking you through what I found. Stop me if anything doesn't reflect your reality."</div>
+        <div class="time-cell time">3:00–9:00</div>
+        <div class="time-cell"><strong>Business Truth + Bottlenecks</strong> — Mirror their language. When you show the dollar cost, pause: "Does that number feel right?"</div>
+        <div class="time-cell time">9:00–19:00</div>
+        <div class="time-cell"><strong>AI Opportunities</strong> — Emphasise safe/compliant tools. Stay at business outcome level — not technical.</div>
+        <div class="time-cell time">19:00–25:00</div>
+        <div class="time-cell"><strong>ROI + Roadmap</strong> — Show the Year 1 ROI number. Go quiet. Let it land. Then walk the roadmap.</div>
+        <div class="time-cell time">25:00–28:00</div>
+        <div class="time-cell"><strong>Next Steps + Q&amp;A</strong> — Ask for questions. Handle objections.</div>
+        <div class="time-cell time">28:00–30:00</div>
+        <div class="time-cell"><strong>Testimonial Ask</strong> — Ask for video testimonial on the call while the emotional high is present.</div>
+      </div>
+
+      <h3>10.3 — Testimonial Capture Script</h3>
+      <div class="script-box">
+        <span class="script-label">🎥 Testimonial Capture Script</span>
+        "Before I send over the report, one quick ask. I'm building my [NICHE] client base and client feedback is genuinely important to me. Would you be open to recording a short 30-second video — I can set up a Loom recording right now, it takes two minutes. All I'd ask you to mention is who you are, what type of business you run, what you came into the audit hoping to get, and one specific thing the report gave you in terms of clarity. You don't need to mention the investment."
+      </div>
+
+      <h3>10.2 — Objection Handling Generator</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">📋 Copy-Paste Prompt — Objection Handling Scripts</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        </div>
+        <div class="prompt-body">You are a sales consultant for B2B AI services.
+I am presenting a $500 audit report via Zoom to [NICHE] businesses.
+
+Write confident, non-defensive responses to these 6 objections,
+tailored specifically to [NICHE]:
+
+1. "I'm worried about security / confidentiality with AI tools."
+2. "We don't have time to implement any of this."
+3. "My staff will resist changing how they work."
+4. "Can you implement this for us?"
+5. "Is this compliant with [relevant regulation for this niche]?"
+6. "We already tried [tool] and it didn't work."
+
+For each response:
+- 3–4 sentences maximum
+- Address the real underlying fear, not just the surface objection
+- Reference something specific from the [NICHE] context
+- End with a forward-moving question or statement
+
+Tone: composed, empathetic, authoritative.</div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 11 ─── -->
+    <section class="section" id="s11">
+      <div class="section-header">
+        <span class="section-num">Section 11</span>
+        <h2>90-Day Execution Roadmap</h2>
+      </div>
+
+      <!-- Month 1 -->
+      <div class="roadmap-month">
+        <div class="roadmap-header">
+          <h3>Month 1 — Foundation &amp; First Clients</h3>
+          <span class="target">Target: $500–$1,000</span>
+        </div>
+        <div class="roadmap-body">
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 1</div>
+            <div class="roadmap-week-body"><strong>Setup + Outreach Launch</strong>LinkedIn profile live. Lead magnet built. Directories researched. 40 prospects identified. 35 DMs sent.</div>
+          </div>
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 2</div>
+            <div class="roadmap-week-body"><strong>Discovery Calls</strong>Run 2–5 discovery calls. Offer first 2 audits at $250 (testimonial pricing). Book audit calls. Confirm payment upfront.</div>
+          </div>
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 3</div>
+            <div class="roadmap-week-body"><strong>First Audit(s)</strong>Run audit call(s). Produce first report using AI prompts. Present and capture first video testimonial.</div>
+          </div>
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 4</div>
+            <div class="roadmap-week-body"><strong>Review + Scale</strong>Identify which outreach channel is converting. Double down. Target 2 paid clients total for the month.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month 2 -->
+      <div class="roadmap-month">
+        <div class="roadmap-header">
+          <h3>Month 2 — Momentum</h3>
+          <span class="target">Target: $2,000–$3,500</span>
+        </div>
+        <div class="roadmap-body">
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 5</div>
+            <div class="roadmap-week-body"><strong>Full Price + Social Proof</strong>Post first testimonial on LinkedIn. Return to $500 pricing. Begin posting 1 niche AI insight per week.</div>
+          </div>
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 6</div>
+            <div class="roadmap-week-body"><strong>Volume</strong>100 outreach touches per week. 5+ discovery calls. 3–4 audits booked.</div>
+          </div>
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 7</div>
+            <div class="roadmap-week-body"><strong>Delivery</strong>Run audits, deliver reports, collect testimonials. Refine intake form based on any gaps found.</div>
+          </div>
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 8</div>
+            <div class="roadmap-week-body"><strong>Referrals</strong>Ask every completed client for 2 referrals. One message is all it takes.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month 3 -->
+      <div class="roadmap-month">
+        <div class="roadmap-header">
+          <h3>Month 3 — Profitability</h3>
+          <span class="target">Target: $4,000–$7,500</span>
+        </div>
+        <div class="roadmap-body">
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 9</div>
+            <div class="roadmap-week-body"><strong>Inbound Begins</strong>LinkedIn content and testimonials generate inbound leads. Qualify harder — only run audits for ideal profile clients.</div>
+          </div>
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 10</div>
+            <div class="roadmap-week-body"><strong>First Retainer Test</strong>Offer a 90-day advisory retainer to one happy client at $1,500/month.</div>
+          </div>
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 11</div>
+            <div class="roadmap-week-body"><strong>Lead Magnet Publish</strong>Publish "5 AI Opportunities Every [NICHE] Is Missing" as a downloadable LinkedIn post.</div>
+          </div>
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 12</div>
+            <div class="roadmap-week-body"><strong>Review + Q2 Plan</strong>Calculate: total audits, revenue, conversion rates. Identify top client profiles. Plan Quarter 2.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Weekly KPIs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>Month 1 Target</th><th>Month 3 Target</th></tr></thead>
+          <tbody>
+            <tr><td>LinkedIn DMs + emails sent</td><td>50–70/week</td><td class="highlight">80–100/week</td></tr>
+            <tr><td>Discovery calls booked</td><td>2–3/week</td><td class="highlight">4–6/week</td></tr>
+            <tr><td>Discovery → Audit conversion</td><td>30–40%</td><td class="highlight">50–60%</td></tr>
+            <tr><td>Testimonials collected</td><td>1–2</td><td class="highlight">6–10</td></tr>
+            <tr><td>Revenue (USD)</td><td>$500–$1,000</td><td class="highlight">$4,000–$7,500</td></tr>
+            <tr><td>Revenue (ZAR approx.)</td><td>R9K–R18K</td><td class="highlight">R74K–R138K</td></tr>
+            <tr><td>Time per report</td><td>Under 3 hours</td><td class="highlight">Under 90 minutes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 12 ─── -->
+    <section class="section" id="s12">
+      <div class="section-header">
+        <span class="section-num">Section 12</span>
+        <h2>Common Mistakes &amp; Failure Modes</h2>
+      </div>
+
+      <h3>12.1 — The Fatal Five</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mistake</th><th>What to Do Instead</th></tr></thead>
+          <tbody>
+            <tr><td><strong style="color:#ff8080;">Staying generic</strong></td><td>Pick one niche. Stay in it for 60 days minimum. Generalists compete on price. Specialists command $500+.</td></tr>
+            <tr><td><strong style="color:#ff8080;">Giving solutions on the audit call</strong></td><td>Write it down. Say "I want to look into that properly for the report." This signals process and builds anticipation.</td></tr>
+            <tr><td><strong style="color:#ff8080;">Emailing the report before presenting</strong></td><td>Always present live. The emotional peak on the call is when testimonials and upgrades happen.</td></tr>
+            <tr><td><strong style="color:#ff8080;">Not recording the audit call</strong></td><td>The transcript is how your AI builds the report. No recording = no report in 90 minutes.</td></tr>
+            <tr><td><strong style="color:#ff8080;">Discounting below $250</strong></td><td>Lower prices signal lower value. $250 is the floor for testimonial pricing. Anything less devalues the offer.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>12.2 — The Geography Trap</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mistake</th><th>Correct Behaviour</th></tr></thead>
+          <tbody>
+            <tr><td><strong style="color:#ff8080;">Apologising for being South African</strong></td><td>Respond confidently. Your geography has zero impact on your ability to analyse operations and produce a professional report.</td></tr>
+            <tr><td><strong style="color:#ff8080;">Mentioning SA in cold outreach</strong></td><td>Let professionalism build trust first. Geography comes up only when directly asked.</td></tr>
+            <tr><td><strong style="color:#ff8080;">Scheduling calls during your morning</strong></td><td>Your call window is 5pm–10pm SAST. Protect it. Do research and outreach in the mornings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>12.3 — The Self-Sustaining Business Checklist</h3>
+      <div class="callout success">
+        <div class="callout-title">🎯 Self-Sustaining Milestone</div>
+        <p>Your business becomes self-sustaining when <strong>all</strong> of the following are true:</p>
+      </div>
+      <ul class="checklist">
+        <li>You have 5+ video testimonials published on LinkedIn</li>
+        <li>You receive at least 1 inbound enquiry per week without new outreach</li>
+        <li>Your report delivery time is consistently under 90 minutes</li>
+        <li>Your discovery-to-audit conversion rate is above 50%</li>
+        <li>At least one client is paying a monthly retainer</li>
+        <li>You have a repeatable Canva report template you populate in under 60 minutes</li>
+      </ul>
+      <p style="margin-top: 16px; font-size: 13px; color: var(--text-muted);">This milestone is typically reached between Month 3 and Month 5.</p>
+
+      <div class="formula" style="margin-top: 36px;">
+        <div class="formula-label">Start Here</div>
+        <div class="formula-text">This blueprint is execution-ready. Every prompt, script, and framework you need is in this document.<br/><em>Begin with Section 2.3 — run the Niche Validation Prompt today.</em></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  © AI Consulting Blueprint — Remote Edition &nbsp;|&nbsp; AI Hustle Lab &nbsp;|&nbsp; All rights reserved
+</footer>
+
+<script>
+  // Copy prompt buttons
+  function copyPrompt(btn) {
+    const box = btn.closest('.prompt-box');
+    const text = box.querySelector('.prompt-body').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const active = document.querySelector(`.nav-item[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.25 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
